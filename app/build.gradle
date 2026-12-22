@@ -124,7 +124,6 @@ dependencies {
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'com.google.android.material:material:1.9.0'
     implementation project(path: ':quickjs')
-    pythonImplementation project(":pyramid")
     
     kapt 'androidx.room:room-compiler:2.6.1'
     implementation 'com.github.alidili:FlowLayout:v1.5'
