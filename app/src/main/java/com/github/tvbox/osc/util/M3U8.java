@@ -40,9 +40,16 @@ public class M3U8 {
         currentAdCount = 0;
         if (null == m3u8content || m3u8content.length() == 0) return null;
         if (!m3u8content.startsWith("#EXTM3U")) return null;
-        String result = removeMinorityUrl(tsUrlPre, m3u8content);
+        // MoonTVPlus 去广告关键字层预过滤
+        AdBlockM3u8.Options opt = new AdBlockM3u8.Options();
+        opt.discontinuityPolicy = AdBlockM3u8.DiscontinuityPolicy.REMOVE_ADJACENT_TO_REMOVED;
+        AdBlockM3u8.Result ad = AdBlockM3u8.filter(tsUrlPre, m3u8content, opt);
+        String filtered = ad.content;
+        currentAdCount = ad.removedSegments;
+        String result = removeMinorityUrl(tsUrlPre, filtered);
         if (result != null) return result;
-        result = get(tsUrlPre, m3u8content);
+        result = get(tsUrlPre, filtered);
+        if (result == null && ad.removedSegments > 0) result = filtered;
         long cost = System.currentTimeMillis() - start;
         LOG.i("echo-fixAdM3u8Ai 耗时：" + cost + "ms");
         return result;
