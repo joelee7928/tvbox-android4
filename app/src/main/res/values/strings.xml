@@ -1,271 +1,274 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TVBox4.1+</string>
-    <string name="nav_history">历史</string>
-    <string name="nav_history_shortcut">历史(1)</string>
-    <string name="nav_search">搜索</string>
-    <string name="nav_search_shortcut">搜索(2)</string>
-    <string name="nav_recommend">推荐</string>
-    <string name="nav_recommend_shortcut">推荐(3)</string>
-    <string name="nav_live_tv">电视</string>
-    <string name="nav_platform_live">直播</string>
-    <string name="nav_live_tv_shortcut">电视(4)</string>
-    <string name="nav_platform_live_shortcut">直播(5)</string>
-    <string name="platform_live_title">平台直播</string>
-    <string name="live_source_address">频道源</string>
-    <string name="platform_source_address">服务地址</string>
-    <string name="live_address_hint">http:// 或 https:// 开头</string>
-    <string name="live_address_invalid">请输入有效的 HTTP 或 HTTPS 地址</string>
-    <string name="live_channels_empty">频道源没有可用频道。可更换频道源后重试。</string>
-    <string name="live_channels_error">频道加载失败。请重试或检查频道源。</string>
-    <string name="platform_sites_error">平台列表加载失败（%1$s）。请重试或检查服务地址。</string>
-    <string name="platform_rooms_retry">加载更多失败，按确认重试</string>
-    <string name="live_back_up">返回上一级</string>
-    <string name="live_channels_button">频道</string>
-    <string name="live_tv_controls">电视设置</string>
-    <string name="live_refresh_channels">刷新频道</string>
-    <string name="live_refreshing_channels">正在刷新频道…</string>
-    <string name="live_refresh_failed">频道刷新失败，保留当前列表</string>
-    <string name="live_channel_unavailable">当前频道的线路暂不可用</string>
-    <string name="live_other_channel">换台</string>
-    <string name="live_catalog_heading">直播间</string>
-    <string name="platform_load_more">加载更多</string>
-    <string name="platform_empty_rooms">这个分类暂无直播间，可切换分类或重试。</string>
-    <string name="platform_switch_line">换线路</string>
-    <string name="platform_line_status">线路 %1$d/%2$d</string>
-    <string name="platform_retry_play">重试播放</string>
-    <string name="platform_back_to_rooms">返回直播间列表</string>
-    <string name="nav_settings">设置</string>
-    <string name="nav_settings_shortcut">设置(6)</string>
-    <string name="loading">正在加载…</string>
-    <string name="retry">重试</string>
-    <string name="back_exit_tip">再按一次返回键退出</string>
-    <string name="clear_history">清空历史</string>
-    <string name="poster_desc">影片海报</string>
-    <string name="qr_config_desc">扫码配置二维码</string>
-    <string name="history_playback">历史播放</string>
-    <string name="history_line">临时线路</string>
-    <string name="history_episode">上次的集</string>
-    <string name="history_fallback_title">尝试上次播放地址</string>
-    <string name="history_fallback_message">影片详情暂时无法获取，是否尝试上次的播放地址？</string>
-    <string name="continue_episode">继续播放 第%1$d集</string>
-    <string name="play_first_episode">从第1集播放</string>
-    <string name="media_type_retry">正在重新识别播放格式…</string>
-    <string name="line_no_episodes">当前线路没有可播放的集数</string>
-    <string name="health_cleared">线路统计已清空</string>
-    <string name="health_clear_failed">清空线路统计失败，请重试</string>
-    <string name="recommend_cancelled">推荐请求已取消，可重新提交</string>
-    <string name="update_available_title">发现新版本</string>
-    <string name="startup_update_message">发现新版本 v%1$s，是否前往设置查看更新内容？</string>
-    <string name="check_update">检查更新</string>
-    <string name="install_update">安装更新</string>
-    <string name="install_permission_required_title">没有安装权限</string>
-    <string name="install_permission_required_message">此应用尚未获得“安装未知应用”权限。你可以先保存安装包到 Download/TVBox，再用文件管理器手动安装；也可以去设置授权后回到这里点击“安装更新”。</string>
-    <string name="save_apk">保存</string>
-    <string name="open_install_permission_settings">去授权</string>
-    <string name="save_apk_storage_permission_denied">未授予存储权限，安装包仍保留在应用内；授权后可重新保存。</string>
-    <string name="saving_apk">正在保存到 Download/TVBox…</string>
-    <string name="saved_apk_to_downloads">安装包已保存：%1$s</string>
-    <string name="save_apk_failed">保存失败：%1$s</string>
-    <string name="qr_no_lan">未找到可用的局域网地址，请连接 Wi-Fi 或有线网络后重试</string>
-    <string name="qr_choose_network">选择手机所在的局域网地址</string>
-    <string name="qr_expired">配置会话已过期，请重新生成二维码</string>
-    <string name="qr_failures">提交失败次数过多，请重新生成二维码</string>
-    <string name="qr_start_failed">配置服务启动失败，请关闭其他配置会话后重试</string>
-    <string name="qr_ai_title">扫码配置 AI</string>
-    <string name="qr_api_title">扫码添加视频接口</string>
-    <string name="qr_session_hint">手机与电视需在同一局域网。提交成功后自动保存并关闭会话，二维码 5 分钟内有效。</string>
-    <string name="qr_manual_hint">二维码生成失败，可在手机浏览器输入上方地址。提交成功后关闭会话，地址 5 分钟内有效。</string>
-    <string name="recommend_input_hint">想看什么？例如：适合全家看的喜剧电影</string>
-    <string name="voice">语音</string>
-    <string name="recommend_shuffle">换一批</string>
-    <string name="app_brand">TVBox4.1+</string>
-    <string name="app_subtitle">影视内容 · Android 4.1+</string>
-    <string name="previous_episode">上一集</string>
-    <string name="pause">暂停</string>
-    <string name="next_episode">下一集</string>
-    <string name="speed_default">1.00x</string>
-    <string name="player_menu_shortcut">菜单</string>
-    <string name="retry_current">重试当前</string>
-    <string name="back_detail">返回详情</string>
-    <string name="play">播放</string>
-    <string name="detail">详情</string>
-    <string name="channel_list_hint">频道列表（确认键关闭）</string>
-    <string name="room_cover_desc">房间封面</string>
-    <string name="continue_playback">继续播放</string>
-    <string name="cancel">取消</string>
-    <string name="confirm">确定</string>
-    <string name="close_session">关闭会话</string>
-    <string name="appearance">外观</string>
-    <string name="video_sources">视频源</string>
-    <string name="manage_custom_sources">管理自定义源</string>
-    <string name="qr_add_source">扫码添加接口</string>
-    <string name="ai_recommend">AI 推荐</string>
-    <string name="playback_manager">播放管家</string>
-    <string name="line_stats">线路统计</string>
-    <string name="clear_stats">清空统计</string>
-    <string name="version_update">版本更新</string>
-    <string name="extension_services">扩展服务</string>
-    <string name="test_service">测试</string>
-    <string name="back_room">返回房间</string>
-    <string name="search_input_hint">输入影片名搜索</string>
-    <string name="recommend_empty">输入需求或选择快捷词，按「推荐」获取 AI 影视推荐</string>
-    <string name="voice_unavailable">语音识别不可用，请使用文字输入</string>
-    <string name="voice_permission_denied">未授予麦克风权限，语音不可用，请使用文字输入</string>
-    <string name="voice_empty">未识别到语音内容，请使用文字输入</string>
-    <string name="recommend_need_query">请先输入推荐需求</string>
-    <string name="recommend_busy">正在请求中，请稍候</string>
-    <string name="recommend_loading">AI 正在思考…</string>
-    <string name="recommend_refreshing">正在按「%1$s」重新推荐…</string>
-    <string name="recommend_count">按「%1$s」推荐了 %2$d 部作品，按确认键搜索片源</string>
-    <string name="recommend_no_content">AI 未返回内容，请重试</string>
-    <string name="recommend_setup_hint">%1$s。可在「设置 → AI 推荐」中扫码配置。</string>
-    <string name="recommend_failed_previous">本次推荐失败：%1$s（当前展示上一批结果）</string>
-    <string name="error_retry">%1$s，请重试。</string>
-    <string name="no_description">—</string>
-    <string name="search_title_hint">搜索《%1$s》</string>
-    <string name="current_version">v%1$s</string>
-    <string name="source_picker_title">选择首页数据源</string>
-    <string name="source_picker_current">当前设置：%1$s</string>
-    <string name="source_picker_progress">已测试 %1$d / %2$d · %3$d 个可用</string>
-    <string name="source_picker_no_available">暂时没有可用接口，可重新测速。</string>
-    <string name="source_picker_rescan">重新测速</string>
-    <string name="source_picker_skip">跳过，进入首页</string>
-    <string name="source_picker_back">返回</string>
-    <string name="source_picker_waiting">等待测试</string>
-    <string name="source_picker_millis">%1$d ms</string>
-    <string name="source_picker_empty">无可用内容</string>
-    <string name="source_picker_timeout">超时</string>
-    <string name="source_picker_failed">请求失败</string>
-    <string name="source_picker_recommended">推荐 · %1$s</string>
-    <string name="source_picker_selected">%1$s（当前）</string>
-    <string name="source_picker_custom">%1$s（自定义）</string>
-    <string name="source_picker_changed">视频源列表已更新，请重新测速或选择。</string>
-    <string name="settings_title">设置</string>
-    <string name="settings_back_home">返回首页</string>
-    <string name="settings_font_title">字体大小</string>
-    <string name="settings_video_group">视频接口</string>
-    <string name="settings_home_source">首页数据源</string>
-    <string name="settings_provider">服务商</string>
-    <string name="settings_api_key_title">API Key</string>
-    <string name="settings_auto_line_title">自动换线</string>
-    <string name="settings_start_update_title">启动时检查更新</string>
-    <string name="settings_row_arrow">›</string>
-    <string name="settings_about">关于</string>
-    <string name="settings_open_source_label">开源项目</string>
-    <string name="settings_open_source_url" translatable="false">https://github.com/ZxxXinI/tvbox-android4</string>
-    <string name="settings_qq_group">QQ群：734624519</string>
-    <string name="font_label">字体：%1$s</string>
-    <string name="font_large">大</string>
-    <string name="font_xlarge">超大</string>
-    <string name="font_normal">正常</string>
-    <string name="current_source_label">当前视频源：%1$s</string>
-    <string name="ai_provider_label">AI 提供方：%1$s</string>
-    <string name="not_selected">未选择</string>
-    <string name="not_configured">未配置</string>
-    <string name="api_key_label">API Key：%1$s</string>
-    <string name="auto_line_label">自动换线：%1$s</string>
-    <string name="enabled">开</string>
-    <string name="disabled">关</string>
-    <string name="startup_update_label">启动时检查更新：%1$s</string>
-    <string name="iptv_url_label">IPTV 地址：%1$s</string>
-    <string name="platform_url_label">平台直播服务：%1$s</string>
-    <string name="checking_update">检查中…</string>
-    <string name="downloading_update">下载中…</string>
-    <string name="player_double_speed">2倍速播放中</string>
-    <string name="player_seek_to">快进到 %1$s</string>
-    <string name="player_brightness">亮度 %1$d%%</string>
-    <string name="player_volume">音量 %1$d/%2$d</string>
-    <string name="player_fallback_hint">原播放线路可能已更新，正在尝试上次地址</string>
-    <string name="player_resume_hint">从上次进度 %1$s 继续</string>
-    <string name="player_slow_hint">当前线路卡顿，可按换线按钮手动切换</string>
-    <string name="player_no_matching_line">当前集没有其他可用线路，请重试或返回详情换线</string>
-    <string name="player_line_episode_unmatched">已换到 %1$s，未找到同一集，%2$s 从头播放</string>
-    <string name="player_first_episode">已经是第一集</string>
-    <string name="player_last_episode">已经是最后一集</string>
-    <string name="player_finished">已播完最后一集</string>
-    <string name="player_seek_forward">快进 %1$d秒</string>
-    <string name="player_seek_backward">快退 %1$d秒</string>
-    <string name="player_speed">倍速 %1$sx</string>
-    <string name="detail_no_lines">暂无可播放线路，可稍后重试或换接口</string>
-    <string name="home_load_failed">首页内容加载失败</string>
-    <string name="home_trying_backup">正在尝试备用源 %1$s（%2$d/%3$d）</string>
-    <string name="home_using_backup">首页当前使用：%1$s（自动切换）</string>
-    <string name="home_sources_unavailable">默认源和备用源均未能加载首页内容，请检查网络后重试</string>
-    <string name="home_page_retry">下一页加载失败，按确认重试</string>
-    <string name="home_categories_failed">分类加载失败，可在搜索中直接找片</string>
-    <string name="search_phone_action">手机扫码输入 · 菜单键</string>
-    <string name="search_phone_title">用手机输入片名</string>
-    <string name="search_phone_hint">手机与电视需在同一局域网。扫码输入片名后电视直接搜索，二维码 5 分钟内可用一次。</string>
-    <string name="home_continue_title">继续观看</string>
-    <string name="home_continue_episode">第%1$d集</string>
-    <string name="home_continue_subtitle">%1$s · %2$s</string>
-    <string name="detail_description_title">影片简介</string>
-    <string name="detail_description_expand">展开简介</string>
-    <string name="detail_description_empty">暂无简介</string>
-    <string name="detail_description_close">关闭</string>
-    <string name="detail_lines_added">已找到 %1$d 条线路（新增 %2$d）</string>
-    <string name="detail_lines_progress">已找到 %1$d 条线路 · 补线中 %2$d/%3$d</string>
-    <string name="detail_lines_total">共 %1$d 条线路</string>
-    <string name="source_unavailable_search">原视频接口暂不可用，请返回搜索此影片</string>
-    <string name="ai_custom_provider">自定义 API</string>
-    <string name="recommend_open_setup">去配置 AI</string>
-    <string name="recommend_setup_required">请先配置大模型，保存后即可使用 AI 推荐。</string>
-    <string name="player_resume_searching">正在从其他视频源查找这一集…</string>
-    <string name="player_resume_not_found">暂时找不到这一集的可用线路，可重试或返回</string>
-    <string name="player_resume_switched">已从 %1$s 找到这一集</string>
-    <string name="player_settings_title">播放设置</string>
-    <string name="player_picture">画面</string>
-    <string name="player_picture_fit">自适应</string>
-    <string name="player_picture_zoom">裁剪铺满</string>
-    <string name="player_picture_fill">拉伸铺满</string>
-    <string name="player_episodes">选集</string>
-    <string name="player_lines">线路</string>
-    <string name="player_intro">片头</string>
-    <string name="settings_default_intro">默认跳过片头</string>
-    <string name="player_intro_off">关闭</string>
-    <string name="player_intro_duration">%1$d 秒</string>
-    <string name="player_intro_adjust">调整跳过时长（%1$s）</string>
-    <string name="player_intro_minus">−5 秒</string>
-    <string name="player_intro_plus">+5 秒</string>
-    <string name="player_options_save">保存</string>
-    <string name="player_option_current">当前</string>
-    <string name="player_line_restarts">本线路未匹配当前集，切换后从头播放</string>
-    <string name="player_intro_skipped">已跳到 %1$s</string>
-    <string name="player_line_selected">已切换到 %1$s</string>
-    <string name="home_douban_hot">热播</string>
-    <string name="home_douban_score">豆瓣 %1$.1f</string>
-    <string name="home_douban_unavailable">豆瓣热播暂不可用，已切回视频源</string>
-    <string name="home_douban_resolving">正在查找《%1$s》的播放资源…</string>
-    <string name="home_douban_not_found">当前视频源暂无该影片，可到搜索页试试其他源</string>
-    <string name="home_douban_search_failed">当前视频源查询失败，请稍后再试</string>
-    <string name="tv_wordmark">TVBox</string>
-    <string name="tv_compat_version">4.1+</string>
-    <string name="tv_home_latest">最新影片</string>
-    <string name="tv_home_hot">热播剧集</string>
-    <string name="tv_home_page">%1$s · 第 %2$d 页</string>
-    <string name="tv_home_count">%1$s · %2$d 部 · 第 %3$d 页</string>
-    <string name="tv_resume_limit">最近 %1$d 部未看完</string>
-    <string name="tv_remaining_minutes">剩余 %1$d 分钟</string>
-    <string name="tv_just_started">刚开始</string>
-    <string name="tv_finished">已看完</string>
-    <string name="tv_history_count">共 %1$d 条 · 最多保留 %2$d 条</string>
-    <string name="tv_result_title">搜索结果</string>
-    <string name="tv_source_badge">%1$d 源</string>
-    <string name="tv_show_all_episodes">选集</string>
-    <string name="tv_episode_count">选集 · 全 %1$d 集</string>
-    <string name="tv_selected_episode">当前第 %1$d 集</string>
-    <string name="tv_line_label">线路</string>
-    <string name="tv_play_now">立即播放</string>
-    <string name="tv_player_title">%1$s · 第 %2$d 集</string>
-    <string name="tv_player_line">线路 · %1$s</string>
-    <string name="tv_player_intro">片头 · %1$s</string>
-    <string name="tv_release_version">v%1$s</string>
-    <string name="settings_vod_wait">点播换线等待</string>
-    <string name="settings_vod_wait_value">首次 %1$d 秒 · 播中 %2$d 秒</string>
-    <string name="settings_vod_startup_wait">首次加载（秒）</string>
-    <string name="settings_vod_buffer_wait">播中单次缓冲（秒）</string>
-    <string name="settings_vod_wait_range">请输入 %1$d–%2$d 秒</string>
-    <string name="settings_vod_ad_skip">点播去广告（实验）</string>
-    <string name="player_ad_skipped">已跳过识别到的广告片段</string>
+    <string name="app_name">TVBox</string>
+    <string name="app_home">Home</string>
+    <string name="app_source"></string>
+
+    // Home Page //
+    <string name="hm_ok">Load Complete</string>
+    <string name="hm_notok">Load Fail</string>
+    <string name="hm_retry">Retry</string>
+    <string name="hm_cancel">Cancel</string>
+    <string name="hm_exit">Press BACK again to EXIT</string>
+    <string name="hm_exit_live">Press BACK again to exit LiveTV</string>
+    <string name="hm_date1">dd MMM</string>
+    <string name="hm_date2">EE HH:mm</string>
+    <string name="hm_hist">History</string>
+    <string name="hm_live">LiveTV</string>
+    <string name="hm_search">Search</string>
+    <string name="hm_push">Push</string>
+    <string name="hm_file">Drives</string>
+    <string name="hm_fav">Favorite</string>
+    <string name="hm_setting">Menu</string>
+    <string name="hm_style_line">Line View</string>
+    <string name="hm_style_grid">Grid View</string>
+    <string name="hm_hist_del">Removed from History</string>
+    <string name="hm_cache_del">Cache Cleared</string>
+
+    // Play Detail Page //
+    <string name="det_play">Play</string>
+    <string name="det_expand">Expand</string>
+    <string name="det_search">Search</string>
+    <string name="det_sort">Reverse</string>
+    <string name="det_sort_normal">Normal</string>
+    <string name="det_push">Push</string>
+    <string name="det_fav">Favorite</string>
+    <string name="det_fav_add">Added to Favorite</string>
+    <string name="det_fav_del">Removed from Favorite</string>
+    <string name="det_fav_star">★ Favorite</string>
+    <string name="det_fav_unstar">☆ Favorite</string>
+    <string name="det_url">Play URL Copied</string>
+    <string name="det_source"></string>
+    <string name="det_year">Year</string>
+    <string name="det_area">Area</string>
+    <string name="det_lang">Language</string>
+    <string name="det_type">Genre</string>
+    <string name="det_actor">Cast</string>
+    <string name="det_dir">Director</string>
+    <string name="det_des"></string>
+    <string name="det_desc">intro</string>
+
+    // Settings Menu Page //
+    <string name="mn_config">Configuration Address</string>
+    <string name="mn_home">Source</string>
+    <string name="mn_home_show">Show Source</string>
+    <string name="mn_home_type">Type</string>
+    <string name="mn_icon">Button</string>
+    <string name="mn_history_num">History</string>
+    <string name="mn_live_boot">Autostart Live</string>
+    <string name="mn_wall_change">Wallpaper</string>
+    <string name="mn_wall_load">Loading Wallpaper</string>
+    <string name="mn_wall_reset">Reset</string>
+    <string name="mn_play_type">Player</string>
+    <string name="mn_play_decode">Decode</string>
+    <string name="mn_search">Search Display</string>
+    <string name="mn_ratio">Screen Ratio</string>
+    <string name="mn_bgplay">Bgplay</string>
+    <string name="mn_preview">Preview Window</string>
+    <string name="mn_webview">WebView</string>
+    <string name="mn_render">Render</string>
+    <string name="mn_backup">Backup/Restore</string>
+    <string name="mn_dns">DNS</string>
+    <string name="mn_locale">Language</string>
+    <string name="mn_theme">Theme</string>
+    <string name="mn_about">About</string>
+    <string name="mn_purify">Skip Ad</string>
+    <string name="mn_ijk_cache_play">IJK Cache</string>
+    <string name="mn_reset">resetApp</string>
+    <string name="mn_fastsearch">FastSearch</string>
+
+    // Settings Dialog Pop-Up //
+    <string name="dia_source">Select Source</string>
+    <string name="dia_hm_type">Select Display Type</string>
+    <string name="dia_hm_icon">Home Icon Placement</string>
+    <string name="dia_history">Select History to Keep</string>
+    <string name="dia_history_list">Configuration History List</string>
+    <string name="dia_history_live">Live History List</string>
+    <string name="dia_history_epg">EPG History List</string>
+    <string name="dia_player">Select Player Type</string>
+    <string name="dia_decode">Select IJK Decoder</string>
+    <string name="dia_search">Select Search Mode</string>
+    <string name="dia_ratio">Select Screen Ratio</string>
+    <string name="dia_render">Select Render Mode</string>
+    <string name="dia_bkres">Backup / Restore</string>
+    <string name="dia_bkpkg">Select Backup Package</string>
+    <string name="dia_dns">Select DNS</string>
+    <string name="dia_locale">Select Language</string>
+    <string name="dia_theme">Select Theme</string>
+    <string name="dia_confirm">Confirm to Clear All ?</string>
+    <string name="dia_reset">Reset Clear Configuration</string>
+    <string name="dia_media_setting_title">Media Setting</string>
+
+
+    // Settings Backup Restore Page //
+    <string name="set_bkup_ok">Backup Success</string>
+    <string name="set_bkup_del">Backup Deleted</string>
+    <string name="set_bkup_fail">Backup Fail</string>
+    <string name="set_bkup_fail_hk">Backup Fail (Hawk)</string>
+    <string name="set_bkup_fail_db">Backup Fail (DB)</string>
+    <string name="set_rest_ok">Restore Success, Automatic Restart</string>
+    <string name="set_rest_fail_hk">Restore Fail (Hawk)</string>
+    <string name="set_rest_fail_db">Restore Fail (DB)</string>
+    <string name="set_permission_ok">Write Permission Granted</string>
+    <string name="set_permission_fail1">Failed to get Permission</string>
+    <string name="set_permission_fail2">Failed to get Permission, please grant in Settings</string>
+
+    // Activity Page //
+    <string name="act_app">Applications</string>
+    <string name="act_app_sel">Select to Uninstall</string>
+    <string name="act_app_rm">Uninstall</string>
+    <string name="act_fav">Favorite</string>
+    <string name="act_fav_sel">Select to Remove</string>
+    <string name="act_fav_rm">Remove</string>
+    <string name="act_drive">Drives</string>
+    <string name="act_hist">History</string>
+    <string name="act_hist_sel">Select to Remove</string>
+    <string name="act_hist_rm">Remove</string>
+    <string name="act_live_play_empty_live_url">The live url is not configured, please go to the settings page to configure it</string>
+    <string name="act_live_play_empty_channel">The channel list is empty</string>
+    <string name="act_live_play_network_error">The network request for the live-streaming address failed</string>
+    <string name="act_search">Search</string>
+    <string name="act_search_clr">Clear</string>
+    <string name="act_search_del">Backspace</string>
+    <string name="act_search_rem">Remote</string>
+    <string name="act_search_trend">Trending</string>
+    <string name="act_search_txt">Enter Search Title</string>
+    <string name="act_settings">Settings</string>
+    <string name="act_home">Home</string>
+    <string name="act_player">Player</string>
+    <string name="act_system">System</string>
+
+    // Search Page //
+    <string name="search_input">Input cannot be blank</string>
+    <string name="search_site">No source site selected</string>
+    <string name="search_checkAll">Select All</string>
+    <string name="search_clearAll">Select None</string>
+
+    // Fast Search Page //
+    <string name="fs_show_all">All</string>
+    <string name="fs_results">Search Results</string>
+    <string name="global_search">global search</string>
+    <string name="search">search</string>
+    <string name="Select_source">Select source</string>
+
+    // VOD //
+    <string name="vod_audio">Select Audio Track</string>
+    <string name="vod_no_audio">No Audio Track</string>
+    <string name="vod_sub_option">Subtitle Options</string>
+    <string name="vod_sub_sel">Select Subtitle</string>
+    <string name="vod_sub_na">No Internal Subtitle</string>
+    <string name="vod_sub_int">Internal</string>
+    <string name="vod_sub_ext">External</string>
+    <string name="vod_sub_remote">Search</string>
+    <string name="vod_sub_size">Size</string>
+    <string name="vod_sub_delay">Delay</string>
+    <string name="vod_sub_search">Search</string>
+    <string name="vod_sub_off">Subtitle Off</string>
+    <string name="vod_sub_on">Subtitle On</string>
+    <string name="vod_remaining_time">Remaining Time</string>
+    <string name="vod_ends_at">Ends at</string>
+
+    // EXO Player
+    <string name="exo_track_selection_title_video">Video</string>
+    <string name="exo_track_selection_title_audio">Audio</string>
+    <string name="exo_track_selection_title_text">Text</string>
+    <string name="exo_track_selection_none">None</string>
+    <string name="exo_track_selection_auto">Auto</string>
+    <string name="exo_track_unknown">Unknown</string>
+    <string name="exo_track_resolution">%1$d × %2$d</string>
+    <string name="exo_track_mono">Mono</string>
+    <string name="exo_track_stereo">Stereo</string>
+    <string name="exo_track_surround">Surround Sound</string>
+    <string name="exo_track_surround_5_point_1">5.1 Surround Sound</string>
+    <string name="exo_track_surround_7_point_1">7.1 Surround Sound</string>
+    <string name="exo_track_role_alternate">Alternate</string>
+    <string name="exo_track_role_supplementary">Supplementary</string>
+    <string name="exo_track_role_commentary">Commentary</string>
+    <string name="exo_track_role_closed_captions">CC</string>
+    <string name="exo_track_bitrate">%1$.2f Mbps</string>
+    <string name="exo_item_list">%1$s，%2$s</string>
+    <string name="sub_size">Size</string>
+    <string name="sub_delay">Delay</string>
+    <string name="sub_style">Style</string>
+    <string name="sub_style_text">ABC.</string>
+
+    <string-array name="doh_name">
+        <item>System</item>
+        <item>Tencent</item>
+        <item>Alibaba</item>
+        <item>360</item>
+    </string-array>
+
+    <string-array name="doh_url">
+        <item />
+        <item>https://doh.pub/dns-query</item>
+        <item>https://dns.alidns.com/dns-query</item>
+        <item>https://doh.360.cn/dns-query</item>
+    </string-array>
+
+    <!-- 视频设置 相关数据 -->
+    <string-array name="media_title_tag">
+        <item>General</item>
+        <item>ExoPlayer</item>
+        <item>IjkPlayer</item>
+    </string-array>
+
+    <string-array name="media_title">
+        <item>General</item>
+        <item>EXO</item>
+        <item>IJK</item>
+    </string-array>
+
+    <!--    用于解释怎么处理数据  -->
+    <string-array name="media_content_tag_General">
+        <item>VodPlayerPreferred</item>
+    </string-array>
+
+    <string-array name="media_content_tag_ExoPlayer">
+        <item>ExoRenderer</item>
+<!--        <item>ExoRendererMode</item>-->
+    </string-array>
+
+    <string-array name="media_content_tag_IjkPlayer">
+        <item>IjkMediaCodecMode</item>
+        <item>IjkCache</item>
+    </string-array>
+
+    <!--    用于展示名称-->
+    <string-array name="media_content_General">
+        <item>VodPlayerPreferred</item>
+        <!--        用于强制使用设置中的配置 比如设置 首选设置配置 ,首选配置文件 优先单独设置的就不管-->
+    </string-array>
+
+
+    <string-array name="media_content_ExoPlayer">
+        <!--  渲染器选择  -->
+        <item>Renderer</item>
+<!--        &lt;!&ndash;首选 扩展渲染器 核心渲染器 关 &ndash;&gt;-->
+<!--        <item>RendererMode</item>-->
+    </string-array>
+
+    <string-array name="media_content_IjkPlayer">
+        <item>MediaCodecMode</item>
+        <item>Cache</item>
+    </string-array>
+
+    <string-array name="media_content_ExoPlayer_renderer">
+        <item>Default</item>
+        <item>NextLib</item>
+    </string-array>
+
+    <string-array name="media_content_ExoPlayer_renderer_mode">
+        <item>Prefer core renderer</item>
+        <item>Prefer extension renderer</item>
+        <item>extended renderers are not allowed</item>
+    </string-array>
+
+    <string-array name="media_content_General_VodPlayerPreferred">
+        <item>Prefer configuration address</item>
+        <item>Prefer setting configuration</item>
+    </string-array>
+
+    <!-- 结束 视频设置 相关配置 -->
+
 </resources>

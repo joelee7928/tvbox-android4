@@ -1,8 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <dimen name="tv_page_gutter">36dp</dimen>
-    <dimen name="tv_page_top">23dp</dimen>
-    <dimen name="tv_continue_width">191dp</dimen>
-    <dimen name="tv_detail_art_width">420dp</dimen>
-    <dimen name="tv_detail_art_height">160dp</dimen>
-</resources>

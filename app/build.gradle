@@ -1,42 +1,84 @@
-plugins {
-    alias(libs.plugins.android.application)
-}
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-kapt'
+apply plugin: 'com.yanzhenjie.andserver'
 
-// Injection precedence: Gradle property, environment, local.properties, default.
-def localProps = new Properties()
-def localFile = rootProject.file('local.properties')
-if (localFile.exists()) {
-    localFile.withInputStream { localProps.load(it) }
+def static buildTime() {
+    return new Date().format("yyyyMMdd_HHmm", TimeZone.getTimeZone("GMT+08:00"))
 }
-def injectedProp = { String name, String defaultValue ->
-    if (project.hasProperty(name)) return project.property(name).toString()
-    if (System.getenv(name) != null) return System.getenv(name)
-    return localProps.getProperty(name, defaultValue)
-}
-
-def defaultOtaManifest = 'https://github.com/ZxxXinI/tvbox-android4/releases/latest/download/update.json'
-def otaManifest = injectedProp('TVBOX_OTA_MANIFEST_URL', defaultOtaManifest)
 
 android {
-    namespace 'com.tvbox.android44'
-    compileSdk 35
+    compileSdk 34
 
     defaultConfig {
-        applicationId "com.tvbox.android44"
-        minSdk 16          // Android 4.1 / API 16 compatibility baseline
-        targetSdk 28       // 侧载版基线
-        versionCode injectedProp('TVBOX_VERSION_CODE', '12').toInteger()
-        versionName injectedProp('TVBOX_VERSION_NAME', '0.0.11')
+        applicationId 'com.ysp.android4tv'
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0.".concat(buildTime())
         multiDexEnabled true
-        vectorDrawables.useSupportLibrary = true
+        //设置room的Schema的位置
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+    }
 
-        // 外部服务地址均为构建期注入的默认值，运行时可在设置中受控覆盖
-        buildConfigField "String", "PLATFORM_LIVE_URL", groovy.json.JsonOutput.toJson(injectedProp('TVBOX_PLATFORM_LIVE_SERVICE_URL', 'http://20.205.10.127:8868'))
-        buildConfigField "String", "OTA_MANIFEST_URL", groovy.json.JsonOutput.toJson(otaManifest)
-        buildConfigField "String", "OTA_FALLBACK_MANIFEST_URL", groovy.json.JsonOutput.toJson(
-                otaManifest == defaultOtaManifest ? 'https://gitee.com/zhen-xin/tvbox-android4/raw/main/update.json' : '')
-        buildConfigField "boolean", "SOURCE_CATALOG_SYNC", injectedProp('TVBOX_SOURCE_CATALOG_SYNC', 'true').toBoolean().toString()
-        buildConfigField "String", "IPTV_SOURCE_URL", groovy.json.JsonOutput.toJson(injectedProp('TVBOX_IPTV_SOURCE_URL', 'http://20.205.10.127:8787/tvbox/result.txt'))
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+
+        }
+    }
+
+    flavorDimensions += ["abi", "brand", "mode"]
+    productFlavors {
+        armeabi {
+            dimension = "abi"
+            ndk {
+                abiFilters 'armeabi-v7a'
+            }
+        }
+        arm64 {
+            dimension = "abi"
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+
+        generic  {
+            //通用版本
+            dimension = "brand"
+        }
+
+        hisense {
+            //海信的
+            applicationId 'com.github.hisense.osc.tk'
+            dimension = "brand"
+        }
+        normal {
+            dimension = "mode"
+            minSdkVersion 19
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        python {
+            dimension = "mode"
+            minSdkVersion 19
+            // Python 版本需要额外的 Proguard 规则
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'proguard-python.pro'
+        }
+    }
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach { output ->
+            def flavorNames = variant.productFlavors.collect { it.name == "normal" ? "java" : it.name }.join('-')
+            // 构建自定义文件名
+            def fileName = "TVBox_${variant.buildType.name}-${flavorNames}.apk"
+            outputFileName = fileName
+        }
     }
 
     compileOptions {
@@ -44,93 +86,105 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
     buildFeatures {
-        buildConfig true
-    }
-
-    testOptions {
-        unitTests.includeAndroidResources = true
-        unitTests.all {
-            def testHome = layout.buildDirectory.dir('test-home').get().asFile
-            doFirst { testHome.mkdirs() }
-            systemProperty 'user.home', testHome.absolutePath
-            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
-            // Test JVMs need the same trusted HTTPS route as Gradle in managed environments.
-            ['http.proxyHost', 'http.proxyPort', 'https.proxyHost', 'https.proxyPort',
-             'http.nonProxyHosts', 'javax.net.ssl.trustStore', 'javax.net.ssl.trustStorePassword'].each { name ->
-                if (System.getProperty(name) != null) systemProperty name, System.getProperty(name)
-            }
-            systemProperty 'http.nonProxyHosts', 'localhost|127.*|[::1]'
-        }
-    }
-
-    signingConfigs {
-        // 签名参数只从 local.properties / Gradle 属性注入，仓库不含口令
-        releaseSigning {
-            def storeFilePath = injectedProp('TVBOX_STORE_FILE', '')
-            if (storeFilePath != '') {
-                ['TVBOX_STORE_PASSWORD', 'TVBOX_KEY_ALIAS', 'TVBOX_KEY_PASSWORD'].each { name ->
-                    if (injectedProp(name, '').isEmpty()) throw new GradleException("缺少签名配置: ${name}")
-                }
-                storeFile rootProject.file(storeFilePath)
-                storePassword injectedProp('TVBOX_STORE_PASSWORD', '')
-                keyAlias injectedProp('TVBOX_KEY_ALIAS', '')
-                keyPassword injectedProp('TVBOX_KEY_PASSWORD', '')
-            }
-        }
-    }
-
-    buildTypes {
-        release {
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            def storeFilePath = injectedProp('TVBOX_STORE_FILE', '')
-            if (storeFilePath != '') {
-                signingConfig signingConfigs.releaseSigning
-            } else {
-                if (injectedProp('TVBOX_REQUIRE_RELEASE_SIGNING', 'false').toBoolean()) {
-                    throw new GradleException('正式发布需要配置 TVBOX_STORE_FILE 及签名参数')
-                }
-                // 本机验证构建的回退方案；正式发布必须注入真实签名
-                signingConfig signingConfigs.debug
-            }
-        }
+        dataBinding = true
     }
 
     lint {
-        abortOnError true
-        checkReleaseBuilds false
-        // 侧载发行版（文档 02 §2）：targetSdk 28 是有意基线，不上架 Google Play，
-        // ExpiredTargetSdkVersion 的商店政策检查不适用；并非掩盖依赖不兼容。
-        disable 'ExpiredTargetSdkVersion'
-        // 单语（简体中文）横屏电视应用，不支持 RTL 布局：RTL 检查不适用
-        disable 'RtlHardcoded', 'RtlEnabled', 'RtlSymmetry'
-    }
-
-    packagingOptions {
-        exclude 'META-INF/DEPENDENCIES'
-        exclude 'META-INF/NOTICE'
-        exclude 'META-INF/LICENSE'
+        disable 'UnsafeOptInUsageError'
     }
 }
 
 dependencies {
-    implementation libs.androidx.appcompat
-    implementation libs.androidx.recyclerview
-    implementation libs.androidx.multidex
-    implementation libs.exoplayer.core
-    implementation libs.exoplayer.hls
-    implementation libs.exoplayer.ui
-    implementation libs.okhttp
-    implementation libs.gson
-    implementation libs.glide
-    implementation libs.zxing.core
-    annotationProcessor libs.glide.compiler
+    constraints {
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
+            because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib")
+        }
+        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0") {
+            because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib")
+        }
+    }
+    api fileTree(dir: "libs", include: ['*.jar', '*.aar'])
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    // for WebDAV
+    implementation('com.github.thegrizzlylabs:sardine-android:0.8') {
+        exclude group: 'com.squareup.okhttp3'
+    }
+    implementation 'com.github.NanoHttpd.nanohttpd:nanohttpd:nanohttpd-project-2.3.1'
+    implementation 'com.github.NanoHttpd.nanohttpd:nanohttpd:nanohttpd-websocket-2.3.1'
+    implementation 'com.google.zxing:core:3.5.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation project(path: ':quickjs')
+    pythonImplementation project(":pyramid")
+    
+    kapt 'androidx.room:room-compiler:2.6.1'
+    implementation 'com.github.alidili:FlowLayout:v1.5'
+    implementation 'androidx.room:room-runtime:2.6.1'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.squareup.okhttp3:okhttp:3.12.11'
+    implementation 'com.squareup.okio:okio:3.3.0'
+    implementation 'com.github.CymChad:BaseRecyclerViewAdapterHelper:2.9.49-androidx'
+    implementation 'com.kingja.loadsir:loadsir:1.3.8'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    kapt 'com.github.bumptech.glide:compiler:4.16.0'
+    implementation 'me.jessyan:autosize:1.2.1'
+    implementation('com.thoughtworks.xstream:xstream:1.4.20') {
+        exclude group: 'xmlpull', module: 'xmlpull'
+    }
+    implementation 'org.greenrobot:eventbus:3.3.1'
+    implementation 'com.orhanobut:hawk:2.0.1'
+    implementation 'net.sourceforge.streamsupport:android-retrofuture:1.7.4'
+    implementation 'androidx.annotation:annotation:1.8.2'
+    implementation "androidx.media3:media3-exoplayer:1.3.1"
+    implementation "androidx.media3:media3-ui:1.3.1"
+    implementation "androidx.media3:media3-exoplayer-dash:1.3.1"
+    implementation "androidx.media3:media3-exoplayer-hls:1.3.1"
+    implementation "androidx.media3:media3-exoplayer-rtsp:1.3.1"
+    implementation "androidx.media3:media3-datasource-rtmp:1.3.1"
+    implementation 'androidx.media3:media3-common:1.3.1'
+    implementation "com.github.anilbeesetti.nextlib:nextlib-media3ext:0.7.1"
 
-    testImplementation libs.junit
-    // 4.10.x retains API 16 support; this dependency is test-only.
-    testImplementation libs.robolectric
-    testImplementation libs.mockwebserver
-    testImplementation libs.gson
+
+
+    implementation "com.aliyun.sdk.android:AliyunPlayer:5.5.2.0-full"
+    implementation 'com.alivc.conan:AlivcConan:0.9.5'
+    implementation 'xyz.doikki.android.dkplayer:dkplayer-ui:3.3.7'
+    implementation 'xyz.doikki.android.dkplayer:videocache:3.3.7'
+
+    implementation 'com.lzy.net:okgo:3.0.4'
+    implementation 'com.owen:tv-recyclerview:3.0.0'
+    implementation 'com.blankj:utilcodex:1.31.0'
+    implementation 'com.github.getActivity:XXPermissions:18.5'
+    implementation 'org.jsoup:jsoup:1.16.1'
+    implementation 'com.github.hedzr:android-file-chooser:v1.2.0-final'
+    implementation 'commons-io:commons-io:2.13.0'
+    implementation 'com.googlecode.juniversalchardet:juniversalchardet:1.0.3'
+//    implementation files('libs/thunder.jar')
+    implementation 'org.apache.commons:commons-text:1.10.0'
+    implementation 'com.github.seven332:jcifs:1.3.19'
+    implementation 'org.conscrypt:conscrypt-android:2.5.2'
+    implementation 'io.github.inflationx:viewpump:2.1.1'
+    implementation 'io.github.inflationx:calligraphy3:3.1.1'
+    implementation 'com.yanzhenjie.andserver:api:2.1.12'
+    kapt 'com.yanzhenjie.andserver:processor:2.1.12'
+    implementation 'com.github.ctiao:DanmakuFlameMaster:0.9.25'
+    implementation('org.simpleframework:simple-xml:2.7.1') {
+        exclude group: 'stax', module: 'stax-api'
+        exclude group: 'xpp3', module: 'xpp3'
+    }
+    configurations {
+        configureEach {
+            exclude group: 'xpp3', module: 'xpp3'
+        }
+    }
 }
