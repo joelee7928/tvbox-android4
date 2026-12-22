@@ -155,7 +155,14 @@ public class App extends MultiDexApplication {
         putDefault(HawkConfig.DOH_URL, 0);
         // 安卓4.x老电视版：默认直播为YSP-TV频道订阅；启动进首页推荐+分类，不直接进直播
         putDefault(HawkConfig.LIVE_URL, "https://iptv.tsjy3703.kdns.fr/interface.m3u");
-        putDefault(HawkConfig.API_URL, "https://tvbox.tsjy3703.kdns.fr/jsm.json");
+        putDefault(HawkConfig.API_URL, "https://sub.tsjy3703.kdns.fr/tvbox-android4.json");
+        // 一次性迁移：旧版默认点播为jsm.json，升级后换成安卓4.x精简订阅（用户自改过的地址不覆盖）
+        if (!Hawk.contains("api_url_migrated_v3")) {
+            if ("https://tvbox.tsjy3703.kdns.fr/jsm.json".equals(Hawk.get(HawkConfig.API_URL, ""))) {
+                Hawk.put(HawkConfig.API_URL, "https://sub.tsjy3703.kdns.fr/tvbox-android4.json");
+            }
+            Hawk.put("api_url_migrated_v3", true);
+        }
         putDefault(HawkConfig.HOME_DEFAULT_SHOW, false);
         // 一次性迁移：旧版默认直进直播，已装设备升级后重置为进首页（之后用户可在设置改回）
         if (!Hawk.contains("home_default_show_migrated_v2")) {
