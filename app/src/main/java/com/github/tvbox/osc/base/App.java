@@ -153,10 +153,15 @@ public class App extends MultiDexApplication {
         putDefault(HawkConfig.SEARCH_VIEW, 1);               //搜索展示: 0=文字列表, 1=缩略图
         putDefault(HawkConfig.PARSE_WEBVIEW, true);          //嗅探Webview: true=系统自带, false=XWalkView
         putDefault(HawkConfig.DOH_URL, 0);
-        // 安卓4.x老电视版：默认直播为YSP-TV频道订阅，启动直接进直播；配置里可改其它直播/点播订阅
+        // 安卓4.x老电视版：默认直播为YSP-TV频道订阅；启动进首页推荐+分类，不直接进直播
         putDefault(HawkConfig.LIVE_URL, "https://iptv.tsjy3703.kdns.fr/interface.m3u");
         putDefault(HawkConfig.API_URL, "https://tvbox.tsjy3703.kdns.fr/jsm.json");
-        putDefault(HawkConfig.HOME_DEFAULT_SHOW, true);                   //安全DNS: 0=关闭, 1=腾讯, 2=阿里, 3=360, 4=Google, 5=AdGuard, 6=Quad9
+        putDefault(HawkConfig.HOME_DEFAULT_SHOW, false);
+        // 一次性迁移：旧版默认直进直播，已装设备升级后重置为进首页（之后用户可在设置改回）
+        if (!Hawk.contains("home_default_show_migrated_v2")) {
+            Hawk.put(HawkConfig.HOME_DEFAULT_SHOW, false);
+            Hawk.put("home_default_show_migrated_v2", true);
+        }
 
     }
 
