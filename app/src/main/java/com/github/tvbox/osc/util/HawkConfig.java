@@ -29,6 +29,7 @@ public class HawkConfig {
     public static final String HOME_SEARCH_POSITION = "search_position"; // true=Up, false=Down
     public static final String HOME_MENU_POSITION = "menu_position";     // true=Up, false=Down
 	public static final String HOME_DEFAULT_SHOW = "home_default_show";  //启动时直接进直播的开关
+    public static final String UPDATE_CHANNEL = "update_channel";        //检查更新通道 0 直连 1 第三方加速
 
     // Player Settings
     public static final String SHOW_PREVIEW = "show_preview";

@@ -50,6 +50,7 @@ import com.github.tvbox.osc.server.ControlManager;
 import com.github.tvbox.osc.ui.adapter.HomePageAdapter;
 import com.github.tvbox.osc.ui.adapter.SelectDialogAdapter;
 import com.github.tvbox.osc.ui.adapter.SortAdapter;
+import com.github.tvbox.osc.ui.dialog.OpenSourceDialog;
 import com.github.tvbox.osc.ui.dialog.SelectDialog;
 import com.github.tvbox.osc.ui.dialog.TipDialog;
 import com.github.tvbox.osc.ui.fragment.GridFragment;
@@ -452,9 +453,24 @@ public class HomeActivity extends BaseActivity {
             } else {
                 LOG.e("无");
             }
-            if (Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false)) {
+            if (!OpenSourceDialog.hasShownInProcess()) {
+                // 每次冷启动弹一次开源说明（含公众号二维码）；关掉后再按设置决定是否直进直播
+                OpenSourceDialog.markShownInProcess();
+                OpenSourceDialog openSourceDialog = new OpenSourceDialog(HomeActivity.this);
+                openSourceDialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                    @Override
+                    public void onDismiss(DialogInterface dialog) {
+                        if (Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false)) {
+                            jumpActivity(LivePlayActivity.class);
+                        } else {
+                            mGridView.requestFocus();
+                        }
+                    }
+                });
+                openSourceDialog.show();
+            } else if (Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false)) {
                 jumpActivity(LivePlayActivity.class);
-            }         
+            }
             return;
         }
         tvNameAnimation();
