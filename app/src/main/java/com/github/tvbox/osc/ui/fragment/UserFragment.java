@@ -146,9 +146,9 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
         tvHotListForGrid.setLayoutManager(new V7GridLayoutManager(this.mContext, spanCount)); 
         String tvRate="";
         if(Hawk.get(HawkConfig.HOME_REC, 0) == 0){
-            tvRate="豆瓣热播";
+            tvRate="豆瓣榜单";
         }else if(Hawk.get(HawkConfig.HOME_REC, 0) == 1){
-          tvRate= homeSourceRec != null ? "站点推荐" : "豆瓣热播";
+          tvRate= homeSourceRec != null ? "站点推荐" : "豆瓣榜单";
         }
         homeHotVodAdapter = new HomeHotVodAdapter(style,tvRate);
         homeHotVodAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
@@ -280,22 +280,22 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
             int month = cal.get(Calendar.MONTH) + 1;
             int day = cal.get(Calendar.DATE);
             String today = String.format("%d%d%d", year, month, day);
-            String requestDay = Hawk.get("home_hot_day", "");
+            String requestDay = Hawk.get("home_hot_day_v2", "");
             if (requestDay.equals(today)) {
-                String json = Hawk.get("home_hot", "");
+                String json = Hawk.get("home_hot_v2", "");
                 if (!json.isEmpty()) {
                     adapter.setNewData(loadHots(json));
                     return;
                 }
             }
-            String doubanHotURL = "https://movie.douban.com/j/new_search_subjects?sort=U&range=0,10&tags=&playable=1&start=0&year_range=" + year + "," + year;
+            String doubanHotURL = "https://sub.tsjy3703.kdns.fr/douban-home.json"; // 豆瓣榜单(每日更新,仅元数据)
             String userAgent = UA.random();
             OkGo.<String>get(doubanHotURL).headers("User-Agent", userAgent).execute(new AbsCallback<String>() {
                 @Override
                 public void onSuccess(Response<String> response) {
                     String netJson = response.body();
-                    Hawk.put("home_hot_day", today);
-                    Hawk.put("home_hot", netJson);
+                    Hawk.put("home_hot_day_v2", today);
+                    Hawk.put("home_hot_v2", netJson);
                     mActivity.runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
