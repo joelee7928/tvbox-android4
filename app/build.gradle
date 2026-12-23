@@ -35,7 +35,7 @@ android {
         }
     }
 
-    flavorDimensions += ["abi", "brand", "mode"]
+    flavorDimensions += ["abi", "brand", "mode", "source"]
     productFlavors {
         armeabi {
             dimension = "abi"
@@ -65,6 +65,15 @@ android {
             minSdkVersion 19
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        withsource {
+            dimension = "source"
+            buildConfigField "boolean", "HAS_SOURCE", "true"
+        }
+        nosource {
+            dimension = "source"
+            applicationIdSuffix ".nosource"
+            buildConfigField "boolean", "HAS_SOURCE", "false"
+        }
         python {
             dimension = "mode"
             minSdkVersion 19
@@ -93,6 +102,7 @@ android {
 
     buildFeatures {
         dataBinding = true
+        buildConfig = true
     }
 
     lint {

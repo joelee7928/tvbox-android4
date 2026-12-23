@@ -9,6 +9,7 @@ import androidx.multidex.MultiDexApplication;
 
 import com.github.catvod.crawler.JarLoader;
 import com.github.catvod.crawler.JsLoader;
+import com.github.tvbox.osc.BuildConfig;
 import com.github.tvbox.osc.R;
 import com.github.tvbox.osc.callback.EmptyCallback;
 import com.github.tvbox.osc.callback.LoadingCallback;
@@ -153,20 +154,31 @@ public class App extends MultiDexApplication {
         putDefault(HawkConfig.SEARCH_VIEW, 1);               //搜索展示: 0=文字列表, 1=缩略图
         putDefault(HawkConfig.PARSE_WEBVIEW, true);          //嗅探Webview: true=系统自带, false=XWalkView
         putDefault(HawkConfig.DOH_URL, 0);
-        // 无内置源版：默认点播/直播均为空，用户在设置里自加；启动进首页推荐+分类
-        putDefault(HawkConfig.LIVE_URL, "");
-        putDefault(HawkConfig.API_URL, "");
-        // 一次性迁移：已装设备若仍是旧内置默认则清空，用户自加的地址不动
-        if (!Hawk.contains("nosource_migrated_v4")) {
-            String api = Hawk.get(HawkConfig.API_URL, "");
-            if ("https://sub.tsjy3703.kdns.fr/tvbox-android4.json".equals(api)
-                    || "https://tvbox.tsjy3703.kdns.fr/jsm.json".equals(api)) {
-                Hawk.put(HawkConfig.API_URL, "");
+        if (BuildConfig.HAS_SOURCE) {
+            // 有源版：默认直播YSP订阅、点播精简订阅
+            putDefault(HawkConfig.LIVE_URL, "https://iptv.tsjy3703.kdns.fr/interface.m3u");
+            putDefault(HawkConfig.API_URL, "https://sub.tsjy3703.kdns.fr/tvbox-android4.json");
+            if (!Hawk.contains("api_url_migrated_v3")) {
+                if ("https://tvbox.tsjy3703.kdns.fr/jsm.json".equals(Hawk.get(HawkConfig.API_URL, ""))) {
+                    Hawk.put(HawkConfig.API_URL, "https://sub.tsjy3703.kdns.fr/tvbox-android4.json");
+                }
+                Hawk.put("api_url_migrated_v3", true);
             }
-            if ("https://iptv.tsjy3703.kdns.fr/interface.m3u".equals(Hawk.get(HawkConfig.LIVE_URL, ""))) {
-                Hawk.put(HawkConfig.LIVE_URL, "");
+        } else {
+            // 无源版：默认点播/直播均为空，用户在设置里自加
+            putDefault(HawkConfig.LIVE_URL, "");
+            putDefault(HawkConfig.API_URL, "");
+            if (!Hawk.contains("nosource_migrated_v4")) {
+                String api = Hawk.get(HawkConfig.API_URL, "");
+                if ("https://sub.tsjy3703.kdns.fr/tvbox-android4.json".equals(api)
+                        || "https://tvbox.tsjy3703.kdns.fr/jsm.json".equals(api)) {
+                    Hawk.put(HawkConfig.API_URL, "");
+                }
+                if ("https://iptv.tsjy3703.kdns.fr/interface.m3u".equals(Hawk.get(HawkConfig.LIVE_URL, ""))) {
+                    Hawk.put(HawkConfig.LIVE_URL, "");
+                }
+                Hawk.put("nosource_migrated_v4", true);
             }
-            Hawk.put("nosource_migrated_v4", true);
         }
         putDefault(HawkConfig.HOME_DEFAULT_SHOW, false);
         // 一次性迁移：旧版默认直进直播，已装设备升级后重置为进首页（之后用户可在设置改回）
