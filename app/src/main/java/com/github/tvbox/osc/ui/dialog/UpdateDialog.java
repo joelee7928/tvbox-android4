@@ -39,7 +39,7 @@ import okhttp3.Response;
 public class UpdateDialog extends BaseDialog {
 
     private static final String RELEASE_API =
-            "https://api.github.com/repos/joelee7928/tvbox-android4/releases/latest";
+            "https://api.github.com/repos/joelee7928-dev/OLD-TV/releases/latest";
     private static final String PROXY_PREFIX = "https://gh-proxy.com/";
 
     private final TextView tvInfo;

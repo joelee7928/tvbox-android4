@@ -453,7 +453,7 @@ public class HomeActivity extends BaseActivity {
             } else {
                 LOG.e("无");
             }
-            if (!OpenSourceDialog.hasShownInProcess()) {
+            if (!OpenSourceDialog.hasShownInProcess() && !OpenSourceDialog.isHidden()) {
                 // 每次冷启动弹一次开源说明（含公众号二维码）；关掉后再按设置决定是否直进直播
                 OpenSourceDialog.markShownInProcess();
                 OpenSourceDialog openSourceDialog = new OpenSourceDialog(HomeActivity.this);

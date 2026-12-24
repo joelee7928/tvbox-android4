@@ -1,16 +1,17 @@
-# Box
+# OLD-TV播放器
 
-=== Source Code - Editing the app default settings ===
-/src/main/java/com/github/tvbox/osc/base/App.java
+面向安卓 4.4 及以上老旧电视、电视盒子的播放器，遥控器操作，支持直播与点播、收藏、搜索、观看历史。
 
-    private void initParams() { 
+## 下载
 
-        putDefault(HawkConfig.HOME_REC, 2);       // Home Rec 0=豆瓣, 1=推荐, 2=历史
-        putDefault(HawkConfig.PLAY_TYPE, 1);      // Player   0=系统, 1=IJK, 2=Exo
-        putDefault(HawkConfig.IJK_CODEC, "硬解码");// IJK Render 软解码, 硬解码
-        putDefault(HawkConfig.HOME_SHOW_SOURCE, true);  // true=Show, false=Not show
-        putDefault(HawkConfig.HOME_NUM, 2);       // History Number
-        putDefault(HawkConfig.DOH_URL, 2);        // DNS
-        putDefault(HawkConfig.SEARCH_VIEW, 2);    // Text or Picture
+在 Releases 页面下载最新安装包，拷贝到电视/盒子安装即可。
 
-    }
+## 说明
+
+- 本软件为开源软件，免费使用，禁止商用倒卖。
+- 所有资源均来源于网络收集，仅供学习交流使用，资源版权归原作者所有，如有侵权请联系删除。
+- 关注作者公众号「折腾开源笔记」获取更新与反馈。
+
+## 开源协议
+
+本项目基于开源项目 [takagen99/Box](https://github.com/takagen99/Box) 二次开发，遵循 GNU Affero General Public License v3.0（AGPL-3.0）开源协议，协议全文见 [LICENSE](LICENSE)。使用、修改与分发本软件须遵守 AGPL-3.0 条款，分发时须同时提供对应源代码。

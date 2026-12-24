@@ -9,6 +9,7 @@
     android:padding="@dimen/vs_30">
 
     <LinearLayout
+        android:id="@+id/llOpenSourceText"
         android:layout_width="@dimen/vs_600"
         android:layout_height="wrap_content"
         android:orientation="vertical">
@@ -16,6 +17,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:id="@+id/tvOpenSourceTitle"
             android:text="开源说明"
             android:textColor="@color/color_FFFFFF"
             android:textSize="@dimen/ts_30" />
@@ -24,8 +26,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/vs_20"
+            android:id="@+id/tvOpenSourceBody"
             android:lineSpacingExtra="@dimen/vs_10"
             android:text="本软件为开源软件，免费使用，禁止商用倒卖。\n基于开源项目二次开发，遵循原项目开源协议。\n所有资源均来源于网络收集，仅供学习交流使用。\n资源版权归原作者所有，如有侵权请联系删除。\n关注作者公众号获取更新与反馈。"
+            android:textColor="@color/color_FFFFFF"
+            android:textSize="@dimen/ts_24" />
+
+        <CheckBox
+            android:id="@+id/cbOpenSourceHide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vs_20"
+            android:focusable="true"
+            android:text="下次不再提示"
             android:textColor="@color/color_FFFFFF"
             android:textSize="@dimen/ts_24" />
 
@@ -53,6 +66,7 @@
         android:orientation="vertical">
 
         <ImageView
+            android:id="@+id/ivOpenSourceQr"
             android:layout_width="@dimen/vs_260"
             android:layout_height="@dimen/vs_260"
             android:contentDescription="公众号二维码"
@@ -63,6 +77,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/vs_10"
+            android:id="@+id/tvOpenSourceQrName"
             android:text="折腾开源笔记"
             android:textColor="@color/color_FFFFFF"
             android:textSize="@dimen/ts_24" />
