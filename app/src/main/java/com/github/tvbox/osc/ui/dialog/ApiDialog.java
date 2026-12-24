@@ -48,10 +48,10 @@ public class ApiDialog extends BaseDialog {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void refresh(RefreshEvent event) {
         if (event.type == RefreshEvent.TYPE_API_URL_CHANGE) {
-            inputApi.setText((String) event.obj);
+            inputApi.setText(HawkConfig.maskUrl((String) event.obj));
         }
         if (event.type == RefreshEvent.TYPE_LIVE_URL_CHANGE) {
-            inputLive.setText((String) event.obj);
+            inputLive.setText(HawkConfig.maskUrl((String) event.obj));
         }
         if (event.type == RefreshEvent.TYPE_EPG_URL_CHANGE) {
             inputEPG.setText((String) event.obj);
@@ -68,11 +68,11 @@ public class ApiDialog extends BaseDialog {
         ivQRCode = findViewById(R.id.ivQRCode);
         tvAddress = findViewById(R.id.tvAddress);
         inputApi = findViewById(R.id.input);
-        inputApi.setText(Hawk.get(HawkConfig.API_URL, ""));
+        inputApi.setText(HawkConfig.maskUrl(Hawk.get(HawkConfig.API_URL, "")));
 
         // takagen99: Add Live & EPG Address
         inputLive = findViewById(R.id.input_live);
-        inputLive.setText(Hawk.get(HawkConfig.LIVE_URL, ""));
+        inputLive.setText(HawkConfig.maskUrl(Hawk.get(HawkConfig.LIVE_URL, "")));
         inputEPG = findViewById(R.id.input_epg);
         inputEPG.setText(Hawk.get(HawkConfig.EPG_URL, ""));
         inputProxy = findViewById(R.id.input_proxy);
@@ -83,6 +83,8 @@ public class ApiDialog extends BaseDialog {
             public void onClick(View v) {
                 String newApi = inputApi.getText().toString().trim();
                 String newLive = inputLive.getText().toString().trim();
+                if (HawkConfig.isMasked(newApi)) newApi = Hawk.get(HawkConfig.API_URL, "");
+                if (HawkConfig.isMasked(newLive)) newLive = Hawk.get(HawkConfig.LIVE_URL, "");
                 String newEPG = inputEPG.getText().toString().trim();
                 String newProxyServer = inputProxy.getText().toString().trim();
                 // takagen99: Convert all to clan://localhost format
@@ -137,19 +139,22 @@ public class ApiDialog extends BaseDialog {
                     idx = history.indexOf(current);
                 ApiHistoryDialog dialog = new ApiHistoryDialog(getContext());
                 dialog.setTip(HomeActivity.getRes().getString(R.string.dia_history_list));
+                ArrayList<String> historyShow = new ArrayList<>();
+                for (String h : history) historyShow.add(HawkConfig.maskUrl(h));
                 dialog.setAdapter(new ApiHistoryDialogAdapter.SelectDialogInterface() {
                     @Override
                     public void click(String value) {
-                        inputApi.setText(value);
+                        value = history.get(Math.max(0, historyShow.indexOf(value)));
+                        inputApi.setText(HawkConfig.maskUrl(value));
                         listener.onchange(value);
                         dialog.dismiss();
                     }
 
                     @Override
                     public void del(String value, ArrayList<String> data) {
-                        Hawk.put(HawkConfig.API_HISTORY, data);
+                        // data为打码列表,不回写以免覆盖真实地址
                     }
-                }, history, idx);
+                }, historyShow, idx);
                 dialog.show();
             }
         });
@@ -165,19 +170,21 @@ public class ApiDialog extends BaseDialog {
                     idx = liveHistory.indexOf(current);
                 ApiHistoryDialog dialog = new ApiHistoryDialog(getContext());
                 dialog.setTip(HomeActivity.getRes().getString(R.string.dia_history_live));
+                ArrayList<String> liveShow = new ArrayList<>();
+                for (String h : liveHistory) liveShow.add(HawkConfig.maskUrl(h));
                 dialog.setAdapter(new ApiHistoryDialogAdapter.SelectDialogInterface() {
                     @Override
                     public void click(String liveURL) {
-                        inputLive.setText(liveURL);
+                        liveURL = liveHistory.get(Math.max(0, liveShow.indexOf(liveURL)));
+                        inputLive.setText(HawkConfig.maskUrl(liveURL));
                         Hawk.put(HawkConfig.LIVE_URL, liveURL);
                         dialog.dismiss();
                     }
 
                     @Override
                     public void del(String value, ArrayList<String> data) {
-                        Hawk.put(HawkConfig.LIVE_HISTORY, data);
                     }
-                }, liveHistory, idx);
+                }, liveShow, idx);
                 dialog.show();
             }
         });

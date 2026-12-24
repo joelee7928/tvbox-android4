@@ -8,6 +8,15 @@ import com.orhanobut.hawk.Hawk;
  * @description:
  */
 public class HawkConfig {
+    public static final String MASKED = "内置订阅（已隐藏）";
+    public static String maskUrl(String url) {
+        if (url == null) return "";
+        if (url.contains("token=") || url.contains("mtv.tsjy3703") || url.contains("live48.m3u")
+                || url.contains("sub.tsjy3703") || url.contains("iptv.tsjy3703")) return MASKED;
+        return url;
+    }
+    public static boolean isMasked(String s) { return MASKED.equals(s); }
+
     public static final String PUSH_TO_ADDR = "push_to_addr"; // 推送到地址的IP
     public static final String PUSH_TO_PORT = "push_to_port"; // 推送到地址的端口
     // URL Configurations

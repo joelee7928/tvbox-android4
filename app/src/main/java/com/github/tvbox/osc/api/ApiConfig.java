@@ -384,6 +384,40 @@ public class ApiConfig {
                 firstSite = sb;
             sourceBeanList.put(siteKey, sb);
         }
+
+        // 内置整合 sources.json 的18个采集源(type1),与订阅站点合并去重
+        if (com.github.tvbox.osc.BuildConfig.HAS_SOURCE) {
+            String[][] builtin = {
+            {"liangzi", "量子", "https://lzzyapi.com/api.php/provide/vod/"},
+            {"ruyi", "如意", "https://bycj.rytvapi.com/api.php/provide/vod/"},
+            {"360", "360", "https://360zyzz.com/api.php/provide/vod/"},
+            {"dyttzy", "电影天堂", "https://api.dyttcj.com/api.php/provide/vod/at/json/"},
+            {"bfzy", "暴风", "https://apibfzy.com/api.php/provide/vod/"},
+            {"tyyszy", "天涯", "https://tyyszy.com/api.php/provide/vod/"},
+            {"ffzy", "非凡", "https://api.ffzyapi.com/api.php/provide/vod/"},
+            {"maotaizy", "茅台", "https://mtzy1.com/api.php/provide/vod/"},
+            {"mdzy", "魔都", "https://www.mdzyapi.com/api.php/provide/vod/"},
+            {"zuid", "最大", "https://api.zuidapi.com/api.php/provide/vod/"},
+            {"wujin", "无尽", "https://api.wujinapi.me/api.php/provide/vod/"},
+            {"bdzy", "百度", "https://api.apibdzy.com/api.php/provide/vod/"},
+            {"hongniu", "红牛", "https://www.hongniuzy2.com/api.php/provide/vod/"},
+            {"xinlangaa", "新浪", "https://api.xinlangapi.me/xinlangapi.php/provide/vod/"},
+            {"hhzyapi", "豪华", "https://hhzyapi.com/api.php/provide/vod/"},
+            {"subocaiji", "速博", "https://subocj.com/api.php/provide/vod/"},
+            {"jinyingzy", "金鹰点播", "https://jinyingzy.com/api.php/provide/vod/"},
+            {"guangsuapi", "光速", "https://api.guangsuapi.com/api.php/provide/vod/"},
+            };
+            java.util.HashSet<String> existApi = new java.util.HashSet<>();
+            for (SourceBean e : sourceBeanList.values()) existApi.add(e.getApi());
+            for (String[] b : builtin) {
+                if (sourceBeanList.containsKey(b[0]) || existApi.contains(b[2])) continue;
+                SourceBean sb = new SourceBean();
+                sb.setKey(b[0]); sb.setName(b[1]); sb.setType(1); sb.setApi(b[2]);
+                sb.setSearchable(1); sb.setQuickSearch(1); sb.setFilterable(1); sb.setHide(0);
+                sb.setPlayerUrl(""); sb.setExt(""); sb.setJar(""); sb.setPlayerType(-1);
+                sourceBeanList.put(b[0], sb);
+            }
+        }
         if (sourceBeanList != null && sourceBeanList.size() > 0) {
             String home = Hawk.get(HawkConfig.HOME_API, "");
             SourceBean sh = getSource(home);
