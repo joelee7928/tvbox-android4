@@ -411,6 +411,7 @@ public class HomeActivity extends BaseActivity {
     }
 
     private boolean dataInitOk = false;
+    private static boolean liveLaunchedInProcess = false;
     private boolean jarInitOk = false;
 
     // takagen99 : Switch to show / hide source title
@@ -460,7 +461,8 @@ public class HomeActivity extends BaseActivity {
                 openSourceDialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
                     @Override
                     public void onDismiss(DialogInterface dialog) {
-                        if (Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false)) {
+                        if (Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false) && !liveLaunchedInProcess) {
+                            liveLaunchedInProcess = true;
                             jumpActivity(LivePlayActivity.class);
                         } else {
                             mGridView.requestFocus();
@@ -468,7 +470,8 @@ public class HomeActivity extends BaseActivity {
                     }
                 });
                 openSourceDialog.show();
-            } else if (Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false)) {
+            } else if (Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false) && !liveLaunchedInProcess) {
+                liveLaunchedInProcess = true;
                 jumpActivity(LivePlayActivity.class);
             }
             return;
