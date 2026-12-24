@@ -107,8 +107,8 @@ public class SettingActivity extends BaseActivity {
     }
 
     private void initData() {
-        currentApi = Hawk.get(HawkConfig.API_URL, "");
-        currentLive = Hawk.get(HawkConfig.LIVE_URL, "");
+        currentApi = Hawk.get(HawkConfig.API_URL, ""); if (currentApi == null) currentApi = "";
+        currentLive = Hawk.get(HawkConfig.LIVE_URL, ""); if (currentLive == null) currentLive = "";
         homeSourceKey = ApiConfig.get().getHomeSourceBean().getKey();
         homeRec = Hawk.get(HawkConfig.HOME_REC, 0);
         dnsOpt = Hawk.get(HawkConfig.DOH_URL, 0);

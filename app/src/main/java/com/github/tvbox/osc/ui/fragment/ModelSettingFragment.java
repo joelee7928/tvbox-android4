@@ -104,6 +104,10 @@ public class ModelSettingFragment extends BaseLazyFragment {
 
     @Override
     protected void init() {
+        try { initInternal(); } catch (Throwable th) { th.printStackTrace(); }
+    }
+
+    private void initInternal() {
         tvFastSearchText = findViewById(R.id.showFastSearchText);
         tvFastSearchText.setText(Hawk.get(HawkConfig.FAST_SEARCH_MODE, false) ? "已开启" : "已关闭");
         ((TextView) findViewById(R.id.tvUpdateVersion)).setText("v" + BuildConfig.VERSION_NAME);
@@ -113,7 +117,7 @@ public class ModelSettingFragment extends BaseLazyFragment {
         tvApi.setText(HawkConfig.maskUrl(Hawk.get(HawkConfig.API_URL, "")));
         // Home Section
         tvHomeApi = findViewById(R.id.tvHomeApi);
-        tvHomeApi.setText(ApiConfig.get().getHomeSourceBean().getName());
+        tvHomeApi.setText(ApiConfig.get().getHomeSourceBean().getName() == null ? "" : ApiConfig.get().getHomeSourceBean().getName());
         tvHomeShow = findViewById(R.id.tvHomeShow);
         tvHomeShow.setText(Hawk.get(HawkConfig.HOME_SHOW_SOURCE, false) ? "开启" : "关闭");
         tvHomeRec = findViewById(R.id.tvHomeRec);
@@ -141,7 +145,7 @@ public class ModelSettingFragment extends BaseLazyFragment {
         tvSearchView = findViewById(R.id.tvSearchView);
         tvSearchView.setText(getSearchView(Hawk.get(HawkConfig.SEARCH_VIEW, 0)));
         tvDns = findViewById(R.id.tvDns);
-        tvDns.setText(OkGoHelper.dnsHttpsList.get(Hawk.get(HawkConfig.DOH_URL, 0)));
+        tvDns.setText(OkGoHelper.dnsHttpsList.isEmpty() ? "" : OkGoHelper.dnsHttpsList.get(Math.max(0, Math.min(Hawk.get(HawkConfig.DOH_URL, 0), OkGoHelper.dnsHttpsList.size() - 1))));
         tvHomeDefaultShow = findViewById(R.id.tvHomeDefaultShow);
         tvHomeDefaultShow.setText(Hawk.get(HawkConfig.HOME_DEFAULT_SHOW, false) ? "开启" : "关闭");
 
@@ -239,7 +243,7 @@ public class ModelSettingFragment extends BaseLazyFragment {
                         @Override
                         public void click(SourceBean value, int pos) {
                             ApiConfig.get().setSourceBean(value);
-                            tvHomeApi.setText(ApiConfig.get().getHomeSourceBean().getName());
+                            tvHomeApi.setText(ApiConfig.get().getHomeSourceBean().getName() == null ? "" : ApiConfig.get().getHomeSourceBean().getName());
                         }
 
                         @Override
