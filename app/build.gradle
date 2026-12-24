@@ -68,11 +68,14 @@ android {
         withsource {
             dimension = "source"
             buildConfigField "boolean", "HAS_SOURCE", "true"
+            // 点播订阅地址经CI Secret注入(-POLD_TV_VOD_SUB),不写进公开仓库
+            buildConfigField "String", "VOD_SUB_URL", "\"" + (project.findProperty("OLD_TV_VOD_SUB") ?: "") + "\""
         }
         nosource {
             dimension = "source"
             applicationIdSuffix ".nosource"
             buildConfigField "boolean", "HAS_SOURCE", "false"
+            buildConfigField "String", "VOD_SUB_URL", "\"\""
         }
         python {
             dimension = "mode"

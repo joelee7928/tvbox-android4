@@ -431,7 +431,7 @@ public class ApiConfig {
 
         String liveURL_final = null;
         try {
-            if (infoJson.has("lives") && infoJson.get("lives").getAsJsonArray() != null) {
+            if (infoJson.has("lives") && infoJson.get("lives").isJsonArray() && infoJson.get("lives").getAsJsonArray().size() > 0) {
                 JsonObject livesOBJ = infoJson.get("lives").getAsJsonArray().get(0).getAsJsonObject();
                 String lives = livesOBJ.toString();
                 int index = lives.indexOf("proxy://");
@@ -543,8 +543,13 @@ public class ApiConfig {
                 LiveChannelGroup liveChannelGroup = new LiveChannelGroup();
                 liveChannelGroup.setGroupName(liveURL_final);
                 liveChannelGroupList.add(liveChannelGroup);
+            } else if (!StringUtils.isBlank(liveURL)) {
+                // 订阅无lives时,用设置里的直播地址(内置48台)
+                String enc = Base64.encodeToString(liveURL.getBytes("UTF-8"), Base64.DEFAULT | Base64.URL_SAFE | Base64.NO_WRAP);
+                LiveChannelGroup liveChannelGroup = new LiveChannelGroup();
+                liveChannelGroup.setGroupName("http://127.0.0.1:9978/proxy?do=live&type=txt&ext=" + enc);
+                liveChannelGroupList.add(liveChannelGroup);
             }
-
 
         } catch (Throwable th) {
             th.printStackTrace();

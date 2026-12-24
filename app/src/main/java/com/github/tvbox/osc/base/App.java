@@ -155,14 +155,23 @@ public class App extends MultiDexApplication {
         putDefault(HawkConfig.PARSE_WEBVIEW, true);          //嗅探Webview: true=系统自带, false=XWalkView
         putDefault(HawkConfig.DOH_URL, 0);
         if (BuildConfig.HAS_SOURCE) {
-            // 有源版：默认直播YSP订阅、点播精简订阅
-            putDefault(HawkConfig.LIVE_URL, "https://iptv.tsjy3703.kdns.fr/interface.m3u");
-            putDefault(HawkConfig.API_URL, "https://sub.tsjy3703.kdns.fr/tvbox-android4.json");
-            if (!Hawk.contains("api_url_migrated_v3")) {
-                if ("https://tvbox.tsjy3703.kdns.fr/jsm.json".equals(Hawk.get(HawkConfig.API_URL, ""))) {
-                    Hawk.put(HawkConfig.API_URL, "https://sub.tsjy3703.kdns.fr/tvbox-android4.json");
+            // 有源版：默认直播央视频48台、点播内置订阅(BuildConfig注入)
+            String vodSub = BuildConfig.VOD_SUB_URL;
+            if (vodSub == null || vodSub.isEmpty()) {
+                vodSub = "https://sub.tsjy3703.kdns.fr/tvbox-android4.json";
+            }
+            putDefault(HawkConfig.LIVE_URL, "https://sub.tsjy3703.kdns.fr/live48.m3u");
+            putDefault(HawkConfig.API_URL, vodSub);
+            if (!Hawk.contains("builtin_source_migrated_v5")) {
+                String api = Hawk.get(HawkConfig.API_URL, "");
+                if ("https://sub.tsjy3703.kdns.fr/tvbox-android4.json".equals(api)
+                        || "https://tvbox.tsjy3703.kdns.fr/jsm.json".equals(api)) {
+                    Hawk.put(HawkConfig.API_URL, vodSub);
                 }
-                Hawk.put("api_url_migrated_v3", true);
+                if ("https://iptv.tsjy3703.kdns.fr/interface.m3u".equals(Hawk.get(HawkConfig.LIVE_URL, ""))) {
+                    Hawk.put(HawkConfig.LIVE_URL, "https://sub.tsjy3703.kdns.fr/live48.m3u");
+                }
+                Hawk.put("builtin_source_migrated_v5", true);
             }
         } else {
             // 无源版：默认点播/直播均为空，用户在设置里自加
@@ -180,11 +189,11 @@ public class App extends MultiDexApplication {
                 Hawk.put("nosource_migrated_v4", true);
             }
         }
-        putDefault(HawkConfig.HOME_DEFAULT_SHOW, false);
-        // 一次性迁移：旧版默认直进直播，已装设备升级后重置为进首页（之后用户可在设置改回）
-        if (!Hawk.contains("home_default_show_migrated_v2")) {
-            Hawk.put(HawkConfig.HOME_DEFAULT_SHOW, false);
-            Hawk.put("home_default_show_migrated_v2", true);
+        // 有源版启动直接进直播；无源版进首页
+        putDefault(HawkConfig.HOME_DEFAULT_SHOW, BuildConfig.HAS_SOURCE);
+        if (!Hawk.contains("home_default_show_migrated_v3")) {
+            Hawk.put(HawkConfig.HOME_DEFAULT_SHOW, BuildConfig.HAS_SOURCE);
+            Hawk.put("home_default_show_migrated_v3", true);
         }
 
     }
