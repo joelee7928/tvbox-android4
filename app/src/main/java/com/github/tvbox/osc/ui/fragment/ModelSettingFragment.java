@@ -104,10 +104,11 @@ public class ModelSettingFragment extends BaseLazyFragment {
 
     @Override
     protected void init() {
-        try { initInternal(); } catch (Throwable th) { th.printStackTrace(); }
+        try { initTexts(); } catch (Throwable th) { th.printStackTrace(); }
+        try { initClicks(); } catch (Throwable th) { th.printStackTrace(); }
     }
 
-    private void initInternal() {
+    private void initTexts() {
         tvFastSearchText = findViewById(R.id.showFastSearchText);
         tvFastSearchText.setText(Hawk.get(HawkConfig.FAST_SEARCH_MODE, false) ? "已开启" : "已关闭");
         ((TextView) findViewById(R.id.tvUpdateVersion)).setText("v" + BuildConfig.VERSION_NAME);
@@ -151,6 +152,9 @@ public class ModelSettingFragment extends BaseLazyFragment {
 
         //takagen99 : Set HomeApi as default
         findViewById(R.id.llHomeApi).requestFocus();
+    }
+
+    private void initClicks() {
 
         findViewById(R.id.llDebug).setOnClickListener(new View.OnClickListener() {
             @Override
